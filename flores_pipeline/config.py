@@ -25,7 +25,7 @@ LANGUAGES = {
     "en": ("eng_Latn", "English"),
     "gl": ("glg_Latn", "Galician"), "pt": ("por_Latn", "Portuguese"),
     "ru": ("rus_Cyrl", "Russian"), "be": ("bel_Cyrl", "Belarusian"),
-    "nl": ("nld_Latn", "Dutch"), "af": ("afr_Latn", "Afrikaans"),
+    "de": ("deu_Latn", "German"), "af": ("afr_Latn", "Afrikaans"),
     "sv": ("swe_Latn", "Swedish"), "is": ("isl_Latn", "Icelandic"),
 }
 TARGET_LANGS = [k for k in LANGUAGES if k != "en"]
@@ -42,7 +42,7 @@ TARGET_LANGS = [k for k in LANGUAGES if k != "en"]
 FAMILIES = {
     "iberian": {"pairs": [("gl", "pt")]},         # gl=LR (assumed), pt=HR (assumed)
     "slavic": {"pairs": [("be", "ru")]},           # be=LR (assumed), ru=HR (assumed)
-    "germanic_west": {"pairs": [("af", "nl")]},    # af=LR (assumed), nl=HR (assumed)
+    "germanic_west": {"pairs": [("af", "de")]},    # af=LR (assumed), de=HR (assumed)
     "germanic_north": {"pairs": [("is", "sv")]},   # is=LR (assumed), sv=HR (assumed)
 }
 
@@ -51,7 +51,7 @@ FAMILIES = {
 CROSS_FAMILY_CONTROLS = [
     ("gl", "ru"),
     ("af", "sv"),
-    ("is", "nl"),
+    ("is", "de"),
     ("be", "pt"),
 ]
 

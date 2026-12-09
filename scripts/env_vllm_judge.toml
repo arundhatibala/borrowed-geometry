@@ -1,0 +1,17 @@
+# Container Engine config for serving our own judge model with vLLM on Clariden.
+# Same image as ~/evals-post-train/containers/env_vllm.toml; mounts only this user's folders.
+image = "/capstor/store/cscs/swissai/infra01/container-images/eval-vllm-26-02-17.sqsh"
+
+mounts = [
+    "/users/${USER}",
+    "/capstor/scratch/cscs/${USER}",
+    "/iopsstor/scratch/cscs/${USER}",
+]
+
+writable = true
+
+[env]
+PMIX_MCA_psec="native"
+
+[annotations]
+com.hooks.cxi.enabled="false"

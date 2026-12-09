@@ -1,0 +1,186 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1250" viewBox="0 0 1200 1250" font-family="Helvetica, Arial, sans-serif">
+<rect width="1200" height="1250" fill="#ffffff"/>
+<text x="40" y="52" font-size="24" fill="#1d1d1f" font-weight="700" text-anchor="start">Removing the closest relative’s direction hurts the smaller language far more than the reverse</text>
+<text x="40" y="82" font-size="16" fill="#5f6368" font-weight="400" text-anchor="start">English-to-X translation · Llama-3.1-8B, Apertus-8B, Qwen3-8B · 2,000 held-out sentences · 4 higher–lower pairs</text>
+<text x="40" y="128" font-size="19" fill="#14497a" font-weight="700" text-anchor="start">1. Question</text>
+<text x="40" y="154" font-size="16" fill="#1d1d1f" font-weight="400" text-anchor="start">Does a smaller language (Galician, Afrikaans) depend on its bigger relatives inside the model?</text>
+<text x="40" y="198" font-size="19" fill="#14497a" font-weight="700" text-anchor="start">2. Method</text>
+<rect x="40" y="212" width="350" height="92" fill="#f3f6fa" stroke="#d9dce1" rx="8"/>
+<text x="215" y="238" font-size="16" fill="#1d1d1f" font-weight="700" text-anchor="middle">Build a direction</text>
+<text x="215" y="266" font-size="18" fill="#14497a" font-weight="400" text-anchor="middle">v = language − English</text>
+<text x="215" y="290" font-size="14" fill="#5f6368" font-weight="400" text-anchor="middle">(unit length)</text>
+<text x="407" y="265" font-size="22" fill="#5f6368" font-weight="400" text-anchor="middle">→</text>
+<rect x="425" y="212" width="350" height="92" fill="#f3f6fa" stroke="#d9dce1" rx="8"/>
+<text x="600" y="238" font-size="16" fill="#1d1d1f" font-weight="700" text-anchor="middle">Remove it while translating</text>
+<text x="600" y="266" font-size="18" fill="#14497a" font-weight="400" text-anchor="middle">h′ = h − α (h · v) v</text>
+<text x="600" y="290" font-size="14" fill="#5f6368" font-weight="400" text-anchor="middle">at 4 late layers</text>
+<text x="792" y="265" font-size="22" fill="#5f6368" font-weight="400" text-anchor="middle">→</text>
+<rect x="810" y="212" width="350" height="92" fill="#f3f6fa" stroke="#d9dce1" rx="8"/>
+<text x="985" y="238" font-size="16" fill="#1d1d1f" font-weight="700" text-anchor="middle">Score the translation</text>
+<text x="985" y="266" font-size="18" fill="#14497a" font-weight="400" text-anchor="middle">Δ = quality removed − normal</text>
+<text x="985" y="290" font-size="14" fill="#5f6368" font-weight="400" text-anchor="middle">quality = COMET-Kiwi</text>
+<text x="40" y="348" font-size="19" fill="#14497a" font-weight="700" text-anchor="start">3. Result: quality lost at full strength (longer bar = more damage)</text>
+<rect x="40" y="364" width="14" height="14" fill="#14497a" stroke="none" rx="0"/>
+<text x="62" y="376" font-size="14" fill="#5f6368" font-weight="400" text-anchor="start">Smaller language, relative removed</text>
+<rect x="345" y="364" width="14" height="14" fill="#8fbbe0" stroke="none" rx="0"/>
+<text x="367" y="376" font-size="14" fill="#5f6368" font-weight="400" text-anchor="start">Bigger language, smaller one removed</text>
+<rect x="670" y="364" width="14" height="14" fill="#b5b5b5" stroke="none" rx="0"/>
+<text x="692" y="376" font-size="14" fill="#5f6368" font-weight="400" text-anchor="start">Smaller language, random direction removed</text>
+<text x="330" y="420" font-size="16" fill="#1d1d1f" font-weight="700" text-anchor="middle">Galician and Spanish: large effect</text>
+<line x1="90" y1="610" x2="570" y2="610" stroke="#d9dce1" stroke-width="1"/>
+<text x="82" y="614" font-size="12" fill="#5f6368" font-weight="400" text-anchor="end">0.0</text>
+<line x1="90" y1="576.0" x2="570" y2="576.0" stroke="#d9dce1" stroke-width="1"/>
+<text x="82" y="580.0" font-size="12" fill="#5f6368" font-weight="400" text-anchor="end">0.1</text>
+<line x1="90" y1="542.0" x2="570" y2="542.0" stroke="#d9dce1" stroke-width="1"/>
+<text x="82" y="546.0" font-size="12" fill="#5f6368" font-weight="400" text-anchor="end">0.2</text>
+<line x1="90" y1="508.0" x2="570" y2="508.0" stroke="#d9dce1" stroke-width="1"/>
+<text x="82" y="512.0" font-size="12" fill="#5f6368" font-weight="400" text-anchor="end">0.3</text>
+<line x1="90" y1="474.0" x2="570" y2="474.0" stroke="#d9dce1" stroke-width="1"/>
+<text x="82" y="478.0" font-size="12" fill="#5f6368" font-weight="400" text-anchor="end">0.4</text>
+<line x1="90" y1="440.0" x2="570" y2="440.0" stroke="#d9dce1" stroke-width="1"/>
+<text x="82" y="444.0" font-size="12" fill="#5f6368" font-weight="400" text-anchor="end">0.5</text>
+<rect x="115" y="588.92" width="34" height="21.08" fill="#14497a" stroke="none" rx="0"/>
+<text x="132" y="582.92" font-size="12" fill="#1d1d1f" font-weight="400" text-anchor="middle">0.06</text>
+<rect x="153" y="608.5" width="34" height="1.5" fill="#8fbbe0" stroke="none" rx="0"/>
+<text x="170" y="602.5" font-size="12" fill="#1d1d1f" font-weight="400" text-anchor="middle">0.00</text>
+<rect x="191" y="606.94" width="34" height="3.0599999999999996" fill="#b5b5b5" stroke="none" rx="0"/>
+<text x="208" y="600.94" font-size="12" fill="#1d1d1f" font-weight="400" text-anchor="middle">0.01</text>
+<text x="170" y="628" font-size="14" fill="#1d1d1f" font-weight="400" text-anchor="middle">Llama</text>
+<rect x="270" y="568.86" width="34" height="41.14" fill="#14497a" stroke="none" rx="0"/>
+<text x="287" y="562.86" font-size="12" fill="#1d1d1f" font-weight="400" text-anchor="middle">0.12</text>
+<rect x="308" y="608.5" width="34" height="1.5" fill="#8fbbe0" stroke="none" rx="0"/>
+<text x="325" y="602.5" font-size="12" fill="#1d1d1f" font-weight="400" text-anchor="middle">0.00</text>
+<rect x="346" y="606.94" width="34" height="3.0599999999999996" fill="#b5b5b5" stroke="none" rx="0"/>
+<text x="363" y="600.94" font-size="12" fill="#1d1d1f" font-weight="400" text-anchor="middle">0.01</text>
+<text x="325" y="628" font-size="14" fill="#1d1d1f" font-weight="400" text-anchor="middle">Apertus</text>
+<rect x="425" y="466.86" width="34" height="143.14" fill="#14497a" stroke="none" rx="0"/>
+<text x="442" y="460.86" font-size="12" fill="#1d1d1f" font-weight="400" text-anchor="middle">0.42</text>
+<rect x="463" y="562.06" width="34" height="47.94" fill="#8fbbe0" stroke="none" rx="0"/>
+<text x="480" y="556.06" font-size="12" fill="#1d1d1f" font-weight="400" text-anchor="middle">0.14</text>
+<rect x="501" y="601.16" width="34" height="8.84" fill="#b5b5b5" stroke="none" rx="0"/>
+<text x="518" y="595.16" font-size="12" fill="#1d1d1f" font-weight="400" text-anchor="middle">0.03</text>
+<text x="480" y="628" font-size="14" fill="#1d1d1f" font-weight="400" text-anchor="middle">Qwen</text>
+<text x="900" y="420" font-size="16" fill="#1d1d1f" font-weight="700" text-anchor="middle">Afrikaans and Dutch: large effect</text>
+<line x1="660" y1="610" x2="1140" y2="610" stroke="#d9dce1" stroke-width="1"/>
+<text x="652" y="614" font-size="12" fill="#5f6368" font-weight="400" text-anchor="end">0.0</text>
+<line x1="660" y1="576.0" x2="1140" y2="576.0" stroke="#d9dce1" stroke-width="1"/>
+<text x="652" y="580.0" font-size="12" fill="#5f6368" font-weight="400" text-anchor="end">0.1</text>
+<line x1="660" y1="542.0" x2="1140" y2="542.0" stroke="#d9dce1" stroke-width="1"/>
+<text x="652" y="546.0" font-size="12" fill="#5f6368" font-weight="400" text-anchor="end">0.2</text>
+<line x1="660" y1="508.0" x2="1140" y2="508.0" stroke="#d9dce1" stroke-width="1"/>
+<text x="652" y="512.0" font-size="12" fill="#5f6368" font-weight="400" text-anchor="end">0.3</text>
+<line x1="660" y1="474.0" x2="1140" y2="474.0" stroke="#d9dce1" stroke-width="1"/>
+<text x="652" y="478.0" font-size="12" fill="#5f6368" font-weight="400" text-anchor="end">0.4</text>
+<line x1="660" y1="440.0" x2="1140" y2="440.0" stroke="#d9dce1" stroke-width="1"/>
+<text x="652" y="444.0" font-size="12" fill="#5f6368" font-weight="400" text-anchor="end">0.5</text>
+<rect x="685" y="473.65999999999997" width="34" height="136.34" fill="#14497a" stroke="none" rx="0"/>
+<text x="702" y="467.65999999999997" font-size="12" fill="#1d1d1f" font-weight="400" text-anchor="middle">0.40</text>
+<rect x="723" y="606.6" width="34" height="3.4" fill="#8fbbe0" stroke="none" rx="0"/>
+<text x="740" y="600.6" font-size="12" fill="#1d1d1f" font-weight="400" text-anchor="middle">0.01</text>
+<rect x="761" y="597.42" width="34" height="12.58" fill="#b5b5b5" stroke="none" rx="0"/>
+<text x="778" y="591.42" font-size="12" fill="#1d1d1f" font-weight="400" text-anchor="middle">0.04</text>
+<text x="740" y="628" font-size="14" fill="#1d1d1f" font-weight="400" text-anchor="middle">Llama</text>
+<rect x="840" y="515.48" width="34" height="94.52000000000001" fill="#14497a" stroke="none" rx="0"/>
+<text x="857" y="509.48" font-size="12" fill="#1d1d1f" font-weight="400" text-anchor="middle">0.28</text>
+<rect x="878" y="608.5" width="34" height="1.5" fill="#8fbbe0" stroke="none" rx="0"/>
+<text x="895" y="602.5" font-size="12" fill="#1d1d1f" font-weight="400" text-anchor="middle">0.00</text>
+<rect x="916" y="598.1" width="34" height="11.9" fill="#b5b5b5" stroke="none" rx="0"/>
+<text x="933" y="592.1" font-size="12" fill="#1d1d1f" font-weight="400" text-anchor="middle">0.04</text>
+<text x="895" y="628" font-size="14" fill="#1d1d1f" font-weight="400" text-anchor="middle">Apertus</text>
+<rect x="995" y="442.38" width="34" height="167.62" fill="#14497a" stroke="none" rx="0"/>
+<text x="1012" y="436.38" font-size="12" fill="#1d1d1f" font-weight="400" text-anchor="middle">0.49</text>
+<rect x="1033" y="593.34" width="34" height="16.66" fill="#8fbbe0" stroke="none" rx="0"/>
+<text x="1050" y="587.34" font-size="12" fill="#1d1d1f" font-weight="400" text-anchor="middle">0.05</text>
+<rect x="1071" y="569.2" width="34" height="40.8" fill="#b5b5b5" stroke="none" rx="0"/>
+<text x="1088" y="563.2" font-size="12" fill="#1d1d1f" font-weight="400" text-anchor="middle">0.12</text>
+<text x="1050" y="628" font-size="14" fill="#1d1d1f" font-weight="400" text-anchor="middle">Qwen</text>
+<text x="330" y="660" font-size="16" fill="#1d1d1f" font-weight="700" text-anchor="middle">Galician and Catalan: none, reversed in Qwen</text>
+<line x1="90" y1="850" x2="570" y2="850" stroke="#d9dce1" stroke-width="1"/>
+<text x="82" y="854" font-size="12" fill="#5f6368" font-weight="400" text-anchor="end">0.0</text>
+<line x1="90" y1="816.0" x2="570" y2="816.0" stroke="#d9dce1" stroke-width="1"/>
+<text x="82" y="820.0" font-size="12" fill="#5f6368" font-weight="400" text-anchor="end">0.1</text>
+<line x1="90" y1="782.0" x2="570" y2="782.0" stroke="#d9dce1" stroke-width="1"/>
+<text x="82" y="786.0" font-size="12" fill="#5f6368" font-weight="400" text-anchor="end">0.2</text>
+<line x1="90" y1="748.0" x2="570" y2="748.0" stroke="#d9dce1" stroke-width="1"/>
+<text x="82" y="752.0" font-size="12" fill="#5f6368" font-weight="400" text-anchor="end">0.3</text>
+<line x1="90" y1="714.0" x2="570" y2="714.0" stroke="#d9dce1" stroke-width="1"/>
+<text x="82" y="718.0" font-size="12" fill="#5f6368" font-weight="400" text-anchor="end">0.4</text>
+<line x1="90" y1="680.0" x2="570" y2="680.0" stroke="#d9dce1" stroke-width="1"/>
+<text x="82" y="684.0" font-size="12" fill="#5f6368" font-weight="400" text-anchor="end">0.5</text>
+<rect x="115" y="848.5" width="34" height="1.5" fill="#14497a" stroke="none" rx="0"/>
+<text x="132" y="842.5" font-size="12" fill="#1d1d1f" font-weight="400" text-anchor="middle">0.00</text>
+<rect x="153" y="847.96" width="34" height="2.04" fill="#8fbbe0" stroke="none" rx="0"/>
+<text x="170" y="841.96" font-size="12" fill="#1d1d1f" font-weight="400" text-anchor="middle">0.01</text>
+<rect x="191" y="848.5" width="34" height="1.5" fill="#b5b5b5" stroke="none" rx="0"/>
+<text x="208" y="842.5" font-size="12" fill="#1d1d1f" font-weight="400" text-anchor="middle">0.00</text>
+<text x="170" y="868" font-size="14" fill="#1d1d1f" font-weight="400" text-anchor="middle">Llama</text>
+<rect x="270" y="848.5" width="34" height="1.5" fill="#14497a" stroke="none" rx="0"/>
+<text x="287" y="842.5" font-size="12" fill="#1d1d1f" font-weight="400" text-anchor="middle">0.00</text>
+<rect x="308" y="848.5" width="34" height="1.5" fill="#8fbbe0" stroke="none" rx="0"/>
+<text x="325" y="842.5" font-size="12" fill="#1d1d1f" font-weight="400" text-anchor="middle">0.00</text>
+<rect x="346" y="848.5" width="34" height="1.5" fill="#b5b5b5" stroke="none" rx="0"/>
+<text x="363" y="842.5" font-size="12" fill="#1d1d1f" font-weight="400" text-anchor="middle">0.00</text>
+<text x="325" y="868" font-size="14" fill="#1d1d1f" font-weight="400" text-anchor="middle">Apertus</text>
+<rect x="425" y="847.28" width="34" height="2.72" fill="#14497a" stroke="none" rx="0"/>
+<text x="442" y="841.28" font-size="12" fill="#1d1d1f" font-weight="400" text-anchor="middle">0.01</text>
+<rect x="463" y="811.58" width="34" height="38.42" fill="#8fbbe0" stroke="none" rx="0"/>
+<text x="480" y="805.58" font-size="12" fill="#1d1d1f" font-weight="400" text-anchor="middle">0.11</text>
+<rect x="501" y="847.96" width="34" height="2.04" fill="#b5b5b5" stroke="none" rx="0"/>
+<text x="518" y="841.96" font-size="12" fill="#1d1d1f" font-weight="400" text-anchor="middle">0.01</text>
+<text x="480" y="868" font-size="14" fill="#1d1d1f" font-weight="400" text-anchor="middle">Qwen</text>
+<text x="900" y="660" font-size="16" fill="#1d1d1f" font-weight="700" text-anchor="middle">Afrikaans and German: very small</text>
+<line x1="660" y1="850" x2="1140" y2="850" stroke="#d9dce1" stroke-width="1"/>
+<text x="652" y="854" font-size="12" fill="#5f6368" font-weight="400" text-anchor="end">0.0</text>
+<line x1="660" y1="816.0" x2="1140" y2="816.0" stroke="#d9dce1" stroke-width="1"/>
+<text x="652" y="820.0" font-size="12" fill="#5f6368" font-weight="400" text-anchor="end">0.1</text>
+<line x1="660" y1="782.0" x2="1140" y2="782.0" stroke="#d9dce1" stroke-width="1"/>
+<text x="652" y="786.0" font-size="12" fill="#5f6368" font-weight="400" text-anchor="end">0.2</text>
+<line x1="660" y1="748.0" x2="1140" y2="748.0" stroke="#d9dce1" stroke-width="1"/>
+<text x="652" y="752.0" font-size="12" fill="#5f6368" font-weight="400" text-anchor="end">0.3</text>
+<line x1="660" y1="714.0" x2="1140" y2="714.0" stroke="#d9dce1" stroke-width="1"/>
+<text x="652" y="718.0" font-size="12" fill="#5f6368" font-weight="400" text-anchor="end">0.4</text>
+<line x1="660" y1="680.0" x2="1140" y2="680.0" stroke="#d9dce1" stroke-width="1"/>
+<text x="652" y="684.0" font-size="12" fill="#5f6368" font-weight="400" text-anchor="end">0.5</text>
+<rect x="685" y="847.96" width="34" height="2.04" fill="#14497a" stroke="none" rx="0"/>
+<text x="702" y="841.96" font-size="12" fill="#1d1d1f" font-weight="400" text-anchor="middle">0.01</text>
+<rect x="723" y="848.5" width="34" height="1.5" fill="#8fbbe0" stroke="none" rx="0"/>
+<text x="740" y="842.5" font-size="12" fill="#1d1d1f" font-weight="400" text-anchor="middle">0.00</text>
+<rect x="761" y="848.5" width="34" height="1.5" fill="#b5b5b5" stroke="none" rx="0"/>
+<text x="778" y="842.5" font-size="12" fill="#1d1d1f" font-weight="400" text-anchor="middle">0.00</text>
+<text x="740" y="868" font-size="14" fill="#1d1d1f" font-weight="400" text-anchor="middle">Llama</text>
+<rect x="840" y="847.62" width="34" height="2.38" fill="#14497a" stroke="none" rx="0"/>
+<text x="857" y="841.62" font-size="12" fill="#1d1d1f" font-weight="400" text-anchor="middle">0.01</text>
+<rect x="878" y="848.5" width="34" height="1.5" fill="#8fbbe0" stroke="none" rx="0"/>
+<text x="895" y="842.5" font-size="12" fill="#1d1d1f" font-weight="400" text-anchor="middle">0.00</text>
+<rect x="916" y="848.5" width="34" height="1.5" fill="#b5b5b5" stroke="none" rx="0"/>
+<text x="933" y="842.5" font-size="12" fill="#1d1d1f" font-weight="400" text-anchor="middle">0.00</text>
+<text x="895" y="868" font-size="14" fill="#1d1d1f" font-weight="400" text-anchor="middle">Apertus</text>
+<rect x="995" y="841.5" width="34" height="8.5" fill="#14497a" stroke="none" rx="0"/>
+<text x="1012" y="835.5" font-size="12" fill="#1d1d1f" font-weight="400" text-anchor="middle">0.03</text>
+<rect x="1033" y="848.5" width="34" height="1.5" fill="#8fbbe0" stroke="none" rx="0"/>
+<text x="1050" y="842.5" font-size="12" fill="#1d1d1f" font-weight="400" text-anchor="middle">0.00</text>
+<rect x="1071" y="847.62" width="34" height="2.38" fill="#b5b5b5" stroke="none" rx="0"/>
+<text x="1088" y="841.62" font-size="12" fill="#1d1d1f" font-weight="400" text-anchor="middle">0.01</text>
+<text x="1050" y="868" font-size="14" fill="#1d1d1f" font-weight="400" text-anchor="middle">Qwen</text>
+<text x="40" y="950" font-size="19" fill="#14497a" font-weight="700" text-anchor="start">4. What we checked</text>
+<rect x="40" y="968" width="130" height="26" fill="#e6eef7" stroke="none" rx="5"/>
+<text x="105" y="986" font-size="13" fill="#14497a" font-weight="700" text-anchor="middle">Holds</text>
+<text x="186" y="986" font-size="16" fill="#1d1d1f" font-weight="400" text-anchor="start">Closest-relative pairs: planned significance test, all three models, p &lt; 0.001</text>
+<rect x="40" y="1002" width="130" height="26" fill="#e6eef7" stroke="none" rx="5"/>
+<text x="105" y="1020" font-size="13" fill="#14497a" font-weight="700" text-anchor="middle">Holds</text>
+<text x="186" y="1020" font-size="16" fill="#1d1d1f" font-weight="400" text-anchor="start">A random direction taking the same amount does much less harm</text>
+<rect x="40" y="1036" width="130" height="26" fill="#f6e6ee" stroke="none" rx="5"/>
+<text x="105" y="1054" font-size="13" fill="#7a1f4b" font-weight="700" text-anchor="middle">Limit</text>
+<text x="186" y="1054" font-size="16" fill="#1d1d1f" font-weight="400" text-anchor="start">Not any bigger relative: with Catalan or German (less close) there is little or nothing</text>
+<rect x="40" y="1070" width="130" height="26" fill="#e6eef7" stroke="none" rx="5"/>
+<text x="105" y="1088" font-size="13" fill="#14497a" font-weight="700" text-anchor="middle">Holds, smaller</text>
+<text x="186" y="1088" font-size="16" fill="#1d1d1f" font-weight="400" text-anchor="start">Same amount removed both ways: gap stays, but is tiny in Apertus (under 0.01)</text>
+<rect x="40" y="1104" width="130" height="26" fill="#f6e6ee" stroke="none" rx="5"/>
+<text x="105" y="1122" font-size="13" fill="#7a1f4b" font-weight="700" text-anchor="middle">Open</text>
+<text x="186" y="1122" font-size="16" fill="#1d1d1f" font-weight="400" text-anchor="start">Unrelated languages’ directions, forced to the same amount, also cause damage (Llama)</text>
+<rect x="40" y="1138" width="130" height="26" fill="#f6e6ee" stroke="none" rx="5"/>
+<text x="105" y="1156" font-size="13" fill="#7a1f4b" font-weight="700" text-anchor="middle">Exception</text>
+<text x="186" y="1156" font-size="16" fill="#1d1d1f" font-weight="400" text-anchor="start">Catalan and Galician in Qwen goes the other way (Catalan is hurt more)</text>
+<rect x="40" y="1180" width="1120" height="48" fill="#f3f6fa" stroke="#d9dce1" rx="8"/>
+<text x="58" y="1210" font-size="15" fill="#1d1d1f" font-weight="400" text-anchor="start">Why it happens is still open: a shared “not English” part is only a small piece of each direction   ·   Human check of outputs (not done)</text>
+</svg>
