@@ -1,0 +1,8 @@
+legacy_final_outputs/
+.DS_Store
+__pycache__/
+*.pyc
+paper/
+lid_check_*/
+plots_*/
+cluster/ablation_all_combinations.sbatch
